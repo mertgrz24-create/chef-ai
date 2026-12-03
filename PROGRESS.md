@@ -694,7 +694,7 @@ Yeni bir Claude Code konuşması açtığında şunu yapıştır:
 
 ## 15 Ekim 2026 — Ayrı staging veritabanı hazır
 
-- Kullanıcı oturum açtıktan sonra panelde Free plan doğrulandı; chef-ai-staging (vcyqtbzhfanbpclfhibv), ap-south-1 bölgesinde oluşturuldu. Otomatik tablo API grant'leri kapalı, otomatik RLS açık. Ücretli plan seçilmedi.
+- Kullanıcı oturum açtıktan sonra panelde Free plan doğrulandı; chef-ai-staging (<staging-project-ref>), ap-south-1 bölgesinde oluşturuldu. Otomatik tablo API grant'leri kapalı, otomatik RLS açık. Ücretli plan seçilmedi.
 - Boş temel şema ve altı güvenlik migration'ı sadece staging'e uygulandı. Üretim verisi/kullanıcısı kopyalanmadı; production migration veya API deploy yapılmadı.
 - Gerçek staging PostgreSQL üzerinde sentetik kullanıcılar ile signup, RPC yetkileri, profil Premium koruması, hesap izolasyonu/özel tarif, kota, idempotency, tek iade, rapor limiti, üyelik sıralaması ve analytics kontrolleri geçti. Testler rollback edildi; auth/profiles/recipes/AI jobs sayıları 0 doğrulandı. Bu test gerçek istemci oturumu/SMTP/ödeme testi değildir.
 - Staging security advisor: apply_referral için 1 bilinçli authenticated-definer uyarısı; istemci yetkileri kapalı dokuz service-only tabloda policy bulunmaması için bilgilendirme. Uyarılar gizlenmedi. Ayrı staging API deployment, gerçek servis ayarları ve native/beta kanıtları hâlâ bekliyor.
@@ -765,7 +765,7 @@ Android run 38812576433, uygulama vital lint’inde gerçek 4 ExtraTranslation h
 
 ## 16 Ekim 2026 — Telefona erişilebilir staging API
 
-- Ayrı chef-ai-staging Vercel projesinin sabit HTTPS adresi: https://chef-ai-staging-nu.vercel.app. Bu adres Vercel oturumu/bypass anahtarı gerektirmiyor; Preview koruması korunuyor. Platformun bu staging projesindeki Production target kullanıldı; müşteri production API/DB değişmedi. Fonksiyonlar ayrı staging DB ile aynı bom1 bölgesinde.
+- Ayrı chef-ai-staging Vercel projesinin sabit HTTPS adresi: https://<staging-api-host>. Bu adres Vercel oturumu/bypass anahtarı gerektirmiyor; Preview koruması korunuyor. Platformun bu staging projesindeki Production target kullanıldı; müşteri production API/DB değişmedi. Fonksiyonlar ayrı staging DB ile aynı bom1 bölgesinde.
 - Exact chefai://auth/callback yönlendirmesi kullanıcının eylem anındaki açık onayıyla staging Supabase’e eklendi. 16 doğrudan HTTP kalıcılık/izolasyon/silme kontrolü ve 6 auth token/redirect kontrolü geçti. Gerçek SMTP kurulmadı; e-posta teslimi doğrulanmadı. Telefona ayrı, önceden doğrulanmış sentetik test hesabı hazırlandı; bilgiler sadece özel yerel Downloads dosyasında.
 - Yeni Gemini anahtarı kullanıcı tarafından özel geçici dosyaya yazıldı ve yalnız staging sunucusuna aktarıldı. Model seçimi sunucu env’iyle yapılabiliyor; production varsayılanı korunuyor. Mac’te gerçek yapılandırılmış tarif üretildi, ancak hosted istekler model/bölge değişimine rağmen sağlayıcı 503 verdi. AI kabulü yapılmış sayılmadı; AI/localized-AI staging bayrakları tekrar kapatıldı.
 - Staging test bilgilendirme API sayfası eklendi; production hukuki metni değildir, varsayılan production/başka DB’de 404 regresyonu var. Güvenli kategori tabanlı staging teşhisi ham sağlayıcı hatası, URL, token veya içerik loglamıyor. 30 API güvenlik testi ve TypeScript geçti; lint 0 hata/4 mevcut uyarı. İki repo kaynak/geçmiş Secrets taraması 0 bulgu.

@@ -1,7 +1,7 @@
 {
   "observedAt": "2026-10-17T11:13:45.992Z",
-  "origin": "https://chef-ai-staging-nu.vercel.app",
-  "supabaseProjectRef": "vcyqtbzhfanbpclfhibv",
+  "origin": "https://<staging-api-host>",
+  "supabaseProjectRef": "<staging-project-ref>",
   "checks": [
     {
       "name": "unauthenticated status is denied",
@@ -85,7 +85,7 @@
   "productionChanged": false,
   "newMobileBuild": false,
   "vercelProjectName": "chef-ai-staging",
-  "vercelProjectId": "prj_vWhn3DiZQH0XwiEAyZ4RKGA4SB2T",
+  "vercelProjectId": "<staging-vercel-project-id>",
   "deploymentId": "dpl_BQ3DtEYmjqvt44t6gy3HcSfEBWPs",
   "previousDeploymentId": "dpl_GovLsMia88j1dCSkmUS2zpVTgMJ5",
   "vercelTargetLabel": "production within dedicated staging project; not application production",

@@ -1,7 +1,7 @@
 {
   "observedAt": "2026-10-16T17:50:08.428Z",
   "localOrigin": "http://127.0.0.1:3000",
-  "hostedOrigin": "https://chef-ai-staging-nu.vercel.app",
+  "hostedOrigin": "https://<staging-api-host>",
   "checks": [
     "Independent local backend configuration and AI readiness",
     "Existing hosted staging capabilities unchanged",

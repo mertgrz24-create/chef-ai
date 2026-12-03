@@ -1,6 +1,6 @@
 {
   "date": "2026-10-16",
-  "projectRef": "vcyqtbzhfanbpclfhibv",
+  "projectRef": "<staging-project-ref>",
   "checks": [
     "signup link retains exact approved mobile redirect",
     "signup token-hash exchange creates a real confirmed session",

@@ -1,6 +1,6 @@
 {
   "observedAt": "2026-10-16T18:02:37.310Z",
-  "project": "vcyqtbzhfanbpclfhibv",
+  "project": "<staging-project-ref>",
   "environment": "staging",
   "migration": "mobile_ai_durable_daily_cap",
   "checks": [

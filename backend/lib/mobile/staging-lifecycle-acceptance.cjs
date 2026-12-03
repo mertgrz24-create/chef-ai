@@ -2,11 +2,12 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
 const {randomUUID,randomBytes}=require('node:crypto')
 const {createClient}=require('@supabase/supabase-js')
-const base='https://chef-ai-staging-nu.vercel.app',supa='https://vcyqtbzhfanbpclfhibv.supabase.co'
+const staging=require('./local-environment.cjs').loadStagingIdentity(['api','vercelProjectId'])
+const base=staging.api,supa=staging.url
 const directory=process.env.CHEF_STAGING_ACCEPTANCE_DIR
 if(!directory||!/^\/private\/tmp\/chef-staging-rollout-[\w-]+$/.test(directory)||process.env.CHEF_AUTHORIZE_FOUR_REAL_AI_JOBS!=='yes')throw Error('Explicit isolated staging authorization and private evidence directory required')
 const linked=JSON.parse(fs.readFileSync(path.join(directory,'backend/.vercel/project.json'),'utf8'))
-assert.equal(linked.projectId,'prj_vWhn3DiZQH0XwiEAyZ4RKGA4SB2T')
+assert.equal(linked.projectId,staging.vercelProjectId)
 const source=fs.readFileSync(path.resolve(__dirname,'../../.env.local'),'utf8')
 const env=key=>{const match=source.match(new RegExp('^'+key+'=(.*)$','m'));if(!match)return null;try{return JSON.parse(match[1])}catch{return match[1]}}
 assert.equal(env('NEXT_PUBLIC_SUPABASE_URL'),supa);assert.equal(env('MOBILE_ENVIRONMENT'),'staging')
@@ -118,7 +119,7 @@ async function run(){
    if(missing.data.user){const removed=await admin.auth.admin.deleteUser(account.id);assert.equal(removed.error,null)}
    cleanup.push({accountDeletionApiPassed:httpDeleted,removed:true})
   }
-  fs.writeFileSync(path.join(directory,'acceptance.json'),JSON.stringify({observedAt:new Date().toISOString(),origin:base,supabaseProjectRef:'vcyqtbzhfanbpclfhibv',checks,realJobsStarted:generated,maxProviderCalls:8,cleanup,status:checks.length&&checks.every(c=>c.passed)?'passed':'incomplete',productionChanged:false,newMobileBuild:false},null,2))
+  fs.writeFileSync(path.join(directory,'acceptance.json'),JSON.stringify({observedAt:new Date().toISOString(),origin:base,supabaseProjectRef:staging.ref,checks,realJobsStarted:generated,maxProviderCalls:8,cleanup,status:checks.length&&checks.every(c=>c.passed)?'passed':'incomplete',productionChanged:false,newMobileBuild:false},null,2))
   console.log('Own synthetic accounts cleaned; evidence written.')
  }
 }

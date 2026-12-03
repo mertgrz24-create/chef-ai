@@ -19,7 +19,7 @@
       "localizedAi": true
     },
     {
-      "origin": "https://chef-ai-staging-nu.vercel.app",
+      "origin": "https://<staging-api-host>",
       "path": "/api/mobile/config",
       "status": 200,
       "ai": true,

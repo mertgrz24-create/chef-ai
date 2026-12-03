@@ -2,10 +2,12 @@
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
+  // The staging project ref is configured on the server, never committed.
+  const stagingRef = process.env.CHEF_STAGING_SUPABASE_REF
   if (
     process.env.MOBILE_ENVIRONMENT !== 'staging' ||
-    process.env.NEXT_PUBLIC_SUPABASE_URL !==
-      'https://vcyqtbzhfanbpclfhibv.supabase.co'
+    !stagingRef ||
+    process.env.NEXT_PUBLIC_SUPABASE_URL !== `https://${stagingRef}.supabase.co`
   )
     return new Response('Not found', { status: 404 })
 

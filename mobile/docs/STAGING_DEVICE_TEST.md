@@ -2,8 +2,8 @@
 
 ## Environment
 
-- API: https://chef-ai-staging-nu.vercel.app
-- Supabase: `vcyqtbzhfanbpclfhibv` (separate staging database).
+- API: https://<staging-api-host>
+- Supabase: `<staging-project-ref>` (separate staging database).
 - APK build: https://github.com/mertgrz24/chef-ai/actions/runs/38905484217 (passed; downloaded and checked).
 - Existing downloaded APK from run 38822859339 uses a protected Preview URL and must be replaced for API testing.
 - The stable API is the Production target **of the separate `chef-ai-staging` Vercel project**. This does not deploy the customer production API or production database.

@@ -7,7 +7,7 @@ Status: prepared source templates, **not installed or sent**. The user reports r
 - Confirm an owned sending domain, From address and SMTP host/port/username/password. Sender display name: Chef-AI. Keep credentials in the provider dashboard, never in either repo or mobile public environment.
 - Verify domain ownership and provider-required SPF/DKIM; configure DMARC. Do not create a paid plan or accept provider terms without the owner's decision.
 - Supabase new Free projects using default SMTP cannot customize auth templates since 3 June 2026. Custom SMTP is required here. The default service is restricted and unsuitable for production.
-- Configure the **staging** project first (`vcyqtbzhfanbpclfhibv`). Keep email confirmation enabled and the exact existing `chefai://auth/callback` allowlist. Do not add wildcard redirects.
+- Configure the **staging** project first (`<staging-project-ref>`). Keep email confirmation enabled and the exact existing `chefai://auth/callback` allowlist. Do not add wildcard redirects.
 
 ## Installation after SMTP is ready
 

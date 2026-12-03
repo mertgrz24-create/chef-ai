@@ -28,7 +28,7 @@
     }
   },
   "staging": {
-    "project": "vcyqtbzhfanbpclfhibv",
+    "project": "<staging-project-ref>",
     "readOnly": true,
     "cron": {
       "name": "chef-ai-staging-ai-cleanup",

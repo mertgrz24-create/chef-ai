@@ -19,7 +19,7 @@ jobs:
     env:
       CI: '1'
       EXPO_PUBLIC_APP_ENV: staging
-      EXPO_PUBLIC_SUPABASE_URL: https://vcyqtbzhfanbpclfhibv.supabase.co
+      EXPO_PUBLIC_SUPABASE_URL: ${{ vars.STAGING_SUPABASE_URL }}
       EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.STAGING_SUPABASE_ANON_KEY }}
       EXPO_PUBLIC_API_URL: ${{ vars.STAGING_API_URL }}
       SENTRY_DISABLE_AUTO_UPLOAD: 'true'

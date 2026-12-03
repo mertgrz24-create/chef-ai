@@ -22,7 +22,7 @@ Mevcut özel `.env.local` staging anahtarlarıyla birlikte buraya taşındı (06
 
 ## Dağıtım sınırı
 
-Mobil ve backend aynı Git reposunda olsalar da bağımsız çalışır ve yayınlanır. Mobil backend dosyalarını import etmez. Hosted staging **https://chef-ai-staging-nu.vercel.app** adresinde önceki artefaktla devam eder. Bu taşıma build/deploy/push yapmaz; mevcut APK aynı adrese gider.
+Mobil ve backend aynı Git reposunda olsalar da bağımsız çalışır ve yayınlanır. Mobil backend dosyalarını import etmez. Hosted staging **https://<staging-api-host>** adresinde önceki artefaktla devam eder. Bu taşıma build/deploy/push yapmaz; mevcut APK aynı adrese gider.
 
 Ignored `.vercel/project.json` mevcut staging projesine aittir. Sonraki yetkili CLI deploy'u bu dizinden yapılır. Git ile monorepo deploy bağlanırsa Vercel Root Directory `backend` olmalıdır; bu oturumda remote bağlantı/ayar değiştirilmedi. Staging config cron kapalıdır; production ayrı onay ve doğrulama gerektirir.
 

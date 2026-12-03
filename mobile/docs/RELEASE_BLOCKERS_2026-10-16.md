@@ -14,7 +14,7 @@
 
 - Yerel disposable SQL lifecycle, replay, cleanup, hesap silme, UTC gün ve rol kontrolleri geçti; lifecycle işlemleri rollback edildi.
 - İki farklı hesabın son günlük yer için eşzamanlı yarışında yalnız biri başladı; diğeri rate_limited aldı.
-- Migration yalnız `chef-ai-staging` (`vcyqtbzhfanbpclfhibv`) üzerinde uygulandı. Anon/authenticated tabloyu okuyamaz veya rezervasyon RPC'sini çağıramaz; service_role sayacı doğrudan sıfırlayamaz. RLS ve fixed search_path doğrulandı.
+- Migration yalnız `chef-ai-staging` (`<staging-project-ref>`) üzerinde uygulandı. Anon/authenticated tabloyu okuyamaz veya rezervasyon RPC'sini çağıramaz; service_role sayacı doğrudan sıfırlayamaz. RLS ve fixed search_path doğrulandı.
 - Beş gerçek staging kontrolü geçti: artış, başarısızlıkta koruma, replay, dolu kota reddi ve hosted hesap silmede sayacın korunması. Yalnız bu testin sentetik hesabı oluşturulup silindi; mevcut kullanıcı hesaplarına dokunulmadı. AI sağlayıcı çağrısı yapılmadı. Sentetik rezervasyon bugünün staging toplamında bilinçli olarak kalır; maliyet değildir.
 - Kanıt: `mobile/security/durable-daily-cap-2026-10-16.json`.
 

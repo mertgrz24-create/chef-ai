@@ -1,9 +1,9 @@
 {
   "date": "2026-10-16",
   "status": "staging-ai-api-accepted; physical-device-and-release-gates-open",
-  "apiOrigin": "https://chef-ai-staging-nu.vercel.app",
-  "vercelProjectId": "prj_vWhn3DiZQH0XwiEAyZ4RKGA4SB2T",
-  "supabaseProjectRef": "vcyqtbzhfanbpclfhibv",
+  "apiOrigin": "https://<staging-api-host>",
+  "vercelProjectId": "<staging-vercel-project-id>",
+  "supabaseProjectRef": "<staging-project-ref>",
   "customerProductionChanged": false,
   "publicApiAccess": "No Vercel cookie/bypass required on stable staging origin; unauthenticated pantry is 401 JSON",
   "previewProtection": "Preserved",

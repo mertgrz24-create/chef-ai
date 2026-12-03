@@ -10,7 +10,7 @@
   "serverEnvIgnored": true,
   "nativeOrProductionBuild": false,
   "deployments": false,
-  "hostedStagingOrigin": "https://chef-ai-staging-nu.vercel.app",
+  "hostedStagingOrigin": "https://<staging-api-host>",
   "hostedDeploymentUnchanged": true,
   "backendSecurityTests": {
     "passed": 36,

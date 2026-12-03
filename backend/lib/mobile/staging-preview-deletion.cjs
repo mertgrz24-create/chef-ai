@@ -3,11 +3,12 @@ const assert = require('node:assert/strict');
 const {randomUUID,randomBytes} = require('node:crypto');
 const fs = require('node:fs');
 const {createClient} = require('@supabase/supabase-js');
-const url='https://vcyqtbzhfanbpclfhibv.supabase.co';
-const anon='sb_publishable_V-Bl66ix0kROl-keYBheuA_5NChBjw_';
+const staging=require('./local-environment.cjs').loadStagingIdentity(['previewUrl','vercelProjectId']);
+const url=staging.url;
+const anon=staging.key;
 if(!process.env.CHEF_STAGING_SERVER_KEY_FILE || !process.env.CHEF_STAGING_VERCEL_DIR) throw new Error('Explicit staging key file and staging-linked directory required');
 const linked=JSON.parse(fs.readFileSync(process.env.CHEF_STAGING_VERCEL_DIR+'/.vercel/project.json','utf8'));
-assert.equal(linked.projectId,'prj_vWhn3DiZQH0XwiEAyZ4RKGA4SB2T','Refuse non-staging Vercel linkage');
+assert.equal(linked.projectId,staging.vercelProjectId,'Refuse non-staging Vercel linkage');
 const key=fs.readFileSync(process.env.CHEF_STAGING_SERVER_KEY_FILE,'utf8').trim();
 const options={auth:{persistSession:false,autoRefreshToken:false}};
 const admin=createClient(url,key,options); const created=[]; let passed=0;
@@ -17,7 +18,7 @@ async function call(path,token,method='GET',body,key){
  const headers=['Content-Type: application/json',...(token?[`Authorization: Bearer ${token}`]:[]),...(key?[`Idempotency-Key: ${key}`]:[])];
  fs.writeFileSync(headerFile,headers.join('\n'),{mode:0o600});
  try {
-  const args=['curl',path,'--deployment','https://chef-ai-staging-ediir63l3-mertgrz24s-projects.vercel.app','--','--silent','--show-error','--max-time','60','--header','@'+headerFile,'--request',method,'--write-out','\n%{http_code}'];
+  const args=['curl',path,'--deployment',staging.previewUrl,'--','--silent','--show-error','--max-time','60','--header','@'+headerFile,'--request',method,'--write-out','\n%{http_code}'];
   if(body)args.push('--data',JSON.stringify(body));
   const out=execFileSync('vercel',args,{cwd:process.env.CHEF_STAGING_VERCEL_DIR,encoding:'utf8',stdio:['ignore','pipe','pipe']});
   const split=out.lastIndexOf('\n');return {status:Number(out.slice(split+1)),data:JSON.parse(out.slice(0,split))};

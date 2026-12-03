@@ -1,10 +1,11 @@
 // Explicit staging integration test: creates and removes only its own synthetic accounts.
 const assert=require('node:assert/strict'),fs=require('node:fs'),{randomUUID,randomBytes}=require('node:crypto');
 const {createClient}=require('@supabase/supabase-js');
-const base='https://chef-ai-staging-nu.vercel.app',supa='https://vcyqtbzhfanbpclfhibv.supabase.co';
-const anon='sb_publishable_V-Bl66ix0kROl-keYBheuA_5NChBjw_';
+const staging=require('./local-environment.cjs').loadStagingIdentity(['api','vercelProjectId']);
+const base=staging.api,supa=staging.url;
+const anon=staging.key;
 if(!process.env.CHEF_STAGING_SERVER_KEY_FILE || !process.env.CHEF_STAGING_VERCEL_DIR || !process.env.CHEF_STAGING_FOOD_FIXTURE || !process.env.CHEF_STAGING_AI_EVIDENCE) throw new Error('Explicit staging credentials, link, public food fixture and evidence paths required');
-assert.equal(JSON.parse(fs.readFileSync(process.env.CHEF_STAGING_VERCEL_DIR+'/.vercel/project.json','utf8')).projectId,'prj_vWhn3DiZQH0XwiEAyZ4RKGA4SB2T');
+assert.equal(JSON.parse(fs.readFileSync(process.env.CHEF_STAGING_VERCEL_DIR+'/.vercel/project.json','utf8')).projectId,staging.vercelProjectId);
 const admin=createClient(supa,fs.readFileSync(process.env.CHEF_STAGING_SERVER_KEY_FILE,'utf8').trim(),{auth:{persistSession:false,autoRefreshToken:false}});
 const users=[],checks=[];let token, evidence;
 async function call(path,method='GET',body,locale='en',key=randomUUID()){
