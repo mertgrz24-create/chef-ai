@@ -328,15 +328,22 @@ test('Expo CLI uses fixed Zod 4 and its real DevTools/MCP schemas still validate
   const expoRequire = createRequire(require.resolve('expo/package.json'))
   const cli = path.dirname(expoRequire.resolve('@expo/cli/package.json'))
   const cliRequire = createRequire(path.join(cli, 'package.json'))
-  const version = JSON.parse(fs.readFileSync(cliRequire.resolve('zod/package.json'), 'utf8')).version
-  assert.equal(version, '4.6.7')
-  const { PluginSchema, DevToolsPluginOutputSchema } = require(path.join(cli, 'build/src/start/server/DevToolsPlugin.schema.js'))
+  // Expo CLI 58.1 dropped its own Zod dependency: DevTools plugins are checked with JSON
+  // schemas, and the MCP schema factory receives the caller's Zod. Every Zod reachable
+  // from the CLI or the app must still be the fixed version.
+  assert.equal('zod' in (JSON.parse(fs.readFileSync(path.join(cli, 'package.json'), 'utf8')).dependencies || {}), false)
+  assert.equal(JSON.parse(fs.readFileSync(cliRequire.resolve('zod/package.json'), 'utf8')).version, '4.6.7')
+  assert.equal(JSON.parse(fs.readFileSync(require.resolve('zod/package.json'), 'utf8')).version, '4.6.7')
+  const { validate } = cliRequire('@expo/schema-utils')
+  const valid = (schema, value) => { try { validate(schema, value); return true } catch (error) { assert.equal(error.name, 'ValidationError'); return false } }
+  const { PluginSchema, DevToolsPluginOutputSchema } = require(path.join(cli, 'build/src/start/server/devtools/DevToolsPlugin.schema.js'))
   const plugin = { packageName: 'fixture-plugin', packageRoot: '/tmp/fixture', cliExtensions: { description: 'test', entryPoint: 'index.js', commands: [{ name: 'inspect', title: 'Inspect', environments: ['cli', 'mcp'], parameters: [{ name: 'count', type: 'number' }] }] } }
-  assert.equal(PluginSchema.safeParse(plugin).success, true)
-  assert.equal(DevToolsPluginOutputSchema.safeParse([{ type: 'text', text: 'ok', level: 'info' }]).success, true)
-  assert.equal(DevToolsPluginOutputSchema.safeParse([{ type: 'unknown' }]).success, false)
-  const { createMCPDevToolsExtensionSchema } = require(path.join(cli, 'build/src/start/server/createMCPDevToolsExtensionSchema.js'))
-  const schema = createMCPDevToolsExtensionSchema(plugin)
+  assert.equal(valid(PluginSchema, plugin), true)
+  assert.equal(valid(PluginSchema, { packageName: '' }), false)
+  assert.equal(valid(DevToolsPluginOutputSchema, [{ type: 'text', text: 'ok', level: 'info' }]), true)
+  assert.equal(valid(DevToolsPluginOutputSchema, [{ type: 'unknown' }]), false)
+  const { createMCPDevToolsExtensionSchema } = require(path.join(cli, 'build/src/start/server/mcp/createMCPDevToolsExtensionSchema.js'))
+  const schema = createMCPDevToolsExtensionSchema(plugin, require('zod'))
   assert.equal(schema.safeParse({ command: 'inspect', count: 2 }).success, true)
   assert.equal(schema.safeParse({ command: 'inspect', count: 'invalid' }).success, false)
   assert.equal(schema.safeParse({ command: 'inspect', unexpected: true }).success, false)
