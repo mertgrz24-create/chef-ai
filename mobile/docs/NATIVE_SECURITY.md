@@ -94,7 +94,7 @@ Snyk API/Web preparation: official product supports a free option, but actual ac
 
 ## 16 October follow-up: reachable Android staging API
 
-The stable origin `https://chef-ai-staging-nu.vercel.app` now reaches the separate staging API without a Vercel login or bypass key. Protected Preview URLs remain protected. Actual password login, pantry/private-recipe persistence, isolation and deletion passed 16 direct HTTP checks; 6 signup/recovery token/redirect checks passed separately without sending mail. The dedicated Android account is synthetic and admin-confirmed; SMTP is still not configured.
+The stable origin `https://<staging-api-host>` now reaches the separate staging API without a Vercel login or bypass key. Protected Preview URLs remain protected. Actual password login, pantry/private-recipe persistence, isolation and deletion passed 16 direct HTTP checks; 6 signup/recovery token/redirect checks passed separately without sending mail. The dedicated Android account is synthetic and admin-confirmed; SMTP is still not configured.
 
 Android run 38905484217 passed with the stable API URL; the older run 38822859339 APK points at protected Preview and must be replaced for API testing. See `STAGING_DEVICE_TEST.md` and `security/staging-device-access-2026-10-16.json` for artifact status and exact limits.
 

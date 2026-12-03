@@ -1,7 +1,7 @@
 {
   "scope": "Existing isolated staging API only; this is a source inventory, not an OpenAPI scan specification or scan result.",
   "stagingProject": "chef-ai-staging",
-  "previewUrl": "https://chef-ai-staging-ediir63l3-mertgrz24s-projects.vercel.app",
+  "previewUrl": "https://<staging-preview-host>",
   "routes": [
     {
       "path": "/api/account",

@@ -6,8 +6,8 @@
 
 Staging API üzerinde **13 gerçek HTTP kabul kontrolü geçti**. Tarif üretimi, gerçek yemek fotoğrafı analizi ve yedi günlük plan oluşturma mevcut staging APK'sı için açıldı. API yapılandırması `ai=true` ve `localizedAi=true` döndürüyor. Billing, push ve analytics kapalı kalıyor.
 
-- API: https://chef-ai-staging-nu.vercel.app
-- Ayrı staging Supabase: `vcyqtbzhfanbpclfhibv`.
+- API: https://<staging-api-host>
+- Ayrı staging Supabase: `<staging-project-ref>`.
 - Dağıtım: `dpl_GovLsMia88j1dCSkmUS2zpVTgMJ5`, sunucu bölgesi `bom1`.
 - Model: sunucuda açıkça seçilen `gemini-3.5-flash-lite`.
 - **Yeni APK/IPA/AAB, native CI veya mobil build alınmadı.** Backend staging güncellendi; müşteri production API/veritabanı değiştirilmedi.

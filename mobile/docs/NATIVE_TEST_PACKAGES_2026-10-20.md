@@ -13,7 +13,7 @@ Kullanıcı bu turda yeni Android APK ve iOS simülatör paketi hazırlanmasın�
 
 iOS uygulaması iPhone 17 / iOS 26.5 simülatöründe giriş ekranında çalışıyor. [Görüntü](../artifacts/build-2026-10-20/ios-running.png). iOS arşivi fiziksel iPhone'a kurulabilen IPA değildir. Android APK bu Mac'e indirildi; fiziksel telefona kurulup çalıştırıldığı iddia edilmiyor.
 
-İki paket de mevcut `https://chef-ai-staging-nu.vercel.app` API'sini ve `vcyqtbzhfanbpclfhibv` staging Supabase projesini kullanır. Gerçek sunucu anahtarı build ortamına veya kaynak anlık görüntüsüne taşınmadı. Yalnız mevcut public mobil değişkenler kullanıldı; OTA kapalı kaldı. Production, backend, migration, mağaza, AI üretimi, ödeme ve e-posta gönderimi işlemi yok.
+İki paket de mevcut `https://<staging-api-host>` API'sini ve `<staging-project-ref>` staging Supabase projesini kullanır. Gerçek sunucu anahtarı build ortamına veya kaynak anlık görüntüsüne taşınmadı. Yalnız mevcut public mobil değişkenler kullanıldı; OTA kapalı kaldı. Production, backend, migration, mağaza, AI üretimi, ödeme ve e-posta gönderimi işlemi yok.
 
 ## Kaynak ve derleme yöntemi
 

@@ -6,8 +6,8 @@
 
 ## Configuration
 
-- Separate staging origin: https://chef-ai-staging-nu.vercel.app
-- Separate Supabase: `vcyqtbzhfanbpclfhibv`.
+- Separate staging origin: https://<staging-api-host>
+- Separate Supabase: `<staging-project-ref>`.
 - Server-only `GEMINI_MODEL=gemini-3.5-flash-lite`; same Google Gemini provider and owner-supplied key. No mobile secret or billing activation.
 - `GEMINI_RETRY_503=true` is effective only with `MOBILE_ENVIRONMENT=staging`. Default is false; production behavior does not acquire retries implicitly.
 - An operation makes at most two provider calls: one initial call, then one additional call only on a definite HTTP 503. Wait 2–3 seconds with jitter; both calls share 110 seconds. If insufficient budget remains, return the original failure. No retry on network uncertainty, timeout, 402, 429, invalid output or another failure from the second call.

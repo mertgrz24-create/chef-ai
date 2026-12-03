@@ -2,9 +2,9 @@
 
 ## Sonuç ve ortam sınırı
 
-Açık kullanıcı izniyle değişiklikler staging'e uygulandı. Sabit API: https://chef-ai-staging-nu.vercel.app.
+Açık kullanıcı izniyle değişiklikler staging'e uygulandı. Sabit API: https://<staging-api-host>.
 
-Supabase: chef-ai-staging / vcyqtbzhfanbpclfhibv. Vercel: chef-ai-staging / prj_vWhn3DiZQH0XwiEAyZ4RKGA4SB2T. Vercel Hobby planı ve Fluid compute doğrulandı. Bu ayrı staging projesinin sabit adresi Vercel'de teknik olarak production target kullanır; gerçek uygulama production'ı değildir. Yalnız bu proje/DB'ye işlem yapıldı. Yeni mobil build, OTA veya Git push yok. Yeni ücretli servis/plan açılmadı. Mobil APK değişmedi.
+Supabase: chef-ai-staging / <staging-project-ref>. Vercel: chef-ai-staging / <staging-vercel-project-id>. Vercel Hobby planı ve Fluid compute doğrulandı. Bu ayrı staging projesinin sabit adresi Vercel'de teknik olarak production target kullanır; gerçek uygulama production'ı değildir. Yalnız bu proje/DB'ye işlem yapıldı. Yeni mobil build, OTA veya Git push yok. Yeni ücretli servis/plan açılmadı. Mobil APK değişmedi.
 
 ## Geçiş kanıtı
 

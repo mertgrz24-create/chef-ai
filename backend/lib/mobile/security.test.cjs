@@ -694,15 +694,21 @@ test('database diagnostics exclude messages, details, hints and free text', () =
 test('staging notice is unavailable in production or a different database', async () => {
   const oldEnv = process.env.MOBILE_ENVIRONMENT
   const oldUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const oldRef = process.env.CHEF_STAGING_SUPABASE_REF
+  const fixtureUrl = 'https://fixture-staging-ref.supabase.co'
   try {
     const { GET } = load('app/api/mobile/staging-info/route')
+    process.env.MOBILE_ENVIRONMENT = 'staging'
+    process.env.NEXT_PUBLIC_SUPABASE_URL = fixtureUrl
+    delete process.env.CHEF_STAGING_SUPABASE_REF
+    assert.equal((await GET()).status, 404)
+    process.env.CHEF_STAGING_SUPABASE_REF = 'fixture-staging-ref'
     process.env.MOBILE_ENVIRONMENT = 'production'
-    process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://vcyqtbzhfanbpclfhibv.supabase.co'
     assert.equal((await GET()).status, 404)
     process.env.MOBILE_ENVIRONMENT = 'staging'
     process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://other-project.supabase.co'
     assert.equal((await GET()).status, 404)
-    process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://vcyqtbzhfanbpclfhibv.supabase.co'
+    process.env.NEXT_PUBLIC_SUPABASE_URL = fixtureUrl
     const response = await GET()
     assert.equal(response.status, 200)
     assert.equal(response.headers.get('cache-control'), 'no-store')
@@ -711,7 +717,7 @@ test('staging notice is unavailable in production or a different database', asyn
     assert.match(text, /not a production privacy policy/)
     assert.match(text, /Purchases, push and usage analytics are disabled/)
   } finally {
-    for (const [key, value] of [['MOBILE_ENVIRONMENT', oldEnv], ['NEXT_PUBLIC_SUPABASE_URL', oldUrl]]) {
+    for (const [key, value] of [['MOBILE_ENVIRONMENT', oldEnv], ['NEXT_PUBLIC_SUPABASE_URL', oldUrl], ['CHEF_STAGING_SUPABASE_REF', oldRef]]) {
       if (value === undefined) delete process.env[key]
       else process.env[key] = value
     }
